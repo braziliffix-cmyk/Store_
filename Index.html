@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Pricing Plans - 3 Sections</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            padding: 40px 20px;
+            flex: 1;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease forwards;
+        }
+
+        .header h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 50%, #c7d2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: rgba(236, 236, 241, 0.95);
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* THREE CLEAR BOXES/SECTIONS */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            justify-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            border-radius: 28px;
+            padding: 48px 32px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            cursor: pointer;
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.8s;
+        }
+
+        .pricing-box:hover::before {
+            left: 120%;
+        }
+
+        .pricing-box:hover {
+            transform: translateY(-25px) scale(1.03);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        /* BOX 2 - FEATURED */
+        .pricing-box.featured {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 193, 7, 0.1));
+            transform: translateY(-30px) scale(1.08);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 50px 100px rgba(255, 215, 0, 0.25);
+        }
+
+        .pricing-box.featured:hover {
+            transform: translateY(-35px) scale(1.1);
+            box-shadow: 0 60px 120px rgba(255, 215, 0, 0.35);
+        }
+
+        .box-icon {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .box-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .box-subtitle {
+            color: rgba(236, 236, 241, 0.85);
+            margin-bottom: 36px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* CLEAR PRICE DISPLAY */
+        .price-display {
+            margin-bottom: 36px;
+            position: relative;
+        }
+
+        .price-amount {
+            font-size: clamp(3rem, 10vw, 5.2rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .price-period {
+            font-size: 0.45em;
+            color: rgba(236, 236, 241, 0.8);
+            font-weight: 500;
+            position: absolute;
+            top: 50%;
+            right: -15%;
+            transform: translateY(-50%);
+        }
+
+        .features-grid {
+            list-style: none;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature-item {
+            padding: 14px 0;
+            color: rgba(236, 236, 241, 0.95);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: 900;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1e293b;
+            border: none;
+            padding: 18px 48px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 12px 32px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(255, 215, 0, 0.6);
+        }
+
+        .cta-btn.featured-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            color: #1e293b;
+            font-weight: 800;
+            box-shadow: 0 12px 32px rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-btn.featured-btn:hover {
+            box-shadow: 0 24px 48px rgba(255, 255, 255, 0.5);
+        }
+
+        .footer {
+            margin-top: 80px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.8s forwards;
+            padding: 20px 0;
+        }
+
+        .footer-credit {
+            color: rgba(236, 236, 241, 0.85);
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.4s ease;
+        }
+
+        .footer-credit:hover {
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .footer-credit i {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .pricing-box:nth-child(1) { animation: fadeInUp 1s 0.2s forwards; }
+        .pricing-box:nth-child(2) { animation: fadeInUp 1s 0.4s forwards; }
+        .pricing-box:nth-child(3) { animation: fadeInUp 1s 0.6s forwards; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .pricing-box {
+                padding: 40px 28px;
+                max-width: none;
+            }
+            .pricing-box.featured {
+                transform: none;
+            }
+            .pricing-box:hover {
+                transform: translateY(-15px) scale(1.02);
+            }
+            .header {
+                margin-bottom: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            .pricing-box {
+                padding: 36px 24px;
+            }
+        }
+
+        /* SCROLL ANIMATIONS */
+        .pricing-box.animate {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- COMMAND ADDED: Generate 3 professional pricing boxes -->
+    <!-- This creates exactly 3 clear BOXES/sections with pricing -->
+
+    <div class="container">
+        <div class="header">
+            <h1>Premium Pricing</h1>
+            <p>Select from our three carefully crafted plans. Each box shows transparent pricing for your perfect fit.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- BOX 1: STARTER -->
+            <div class="pricing-box">
+                <div class="box-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="box-title">Starter Box</h3>
+                <p class="box-subtitle">Ideal for individuals starting their journey</p>
+                
+                <div class="price-display">
+                    <div class="price-amount">$29</div>
+                    <span class="price-period">/month</span>
+                </div>
+
+                <ul class="features-grid">
+                    <li class="feature-item">Core Features</li>
+                    <li class="feature-item">10 Active Projects</li>
+                    <li class="feature-item">5GB Cloud Storage</li>
+                    <li class="feature-item">Email Support</li>
+                    <li class="feature-item">Basic Analytics</li>
+                </ul>
+
+                <button class="cta-btn">Choose Starter</button>
+            </div>
+
+            <!-- BOX 2: PROFESSIONAL (FEATURED) -->
+            <div class="pricing-box featured">
+                <div class="box-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="box-title">Professional Box</h3>
+                <p class="box-subtitle">Best value for growing teams & businesses</p>
+                
+                <div class="price-display">
+                    <div class="price-amount">$79</div>
+                    <span class="price-period">/month</span>
+                </div>
+
+                <ul class="features-grid">
+                    <li class="feature-item">Everything in Starter</li>
+                    <li class="feature-item">Unlimited Projects</li>
+                    <li class="feature-item">50GB Storage</li>
+                    <li class="feature-item">Priority 24h Support</li>
+                    <li class="feature-item">Advanced Analytics</li>
+                    <li class="feature-item">Team Collaboration</li>
+                    <li class="feature-item">API Integration</li>
+                </ul>
+
+                <button class="cta-btn featured-btn">Most Popular</button>
+            </div>
+
+            <!-- BOX 3: ENTERPRISE -->
+            <div class="pricing-box">
+                <div class="box-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3 class="box-title">Enterprise Box</h3>
+                <p class="box-subtitle">Complete solution for large organizations</p>
+                
+                <div class="price-display">
+                    <div class="price-amount">$199</div>
+                    <span class="price-period">/month</span>
+                </div>
+
+                <ul class="features-grid">
+                    <li class="feature-item">Everything in Pro</li>
+                    <li class="feature-item">Unlimited Users</li>
+                    <li class="feature-item">500GB Storage</li>
+                    <li class="feature-item">24/7 Phone Support</li>
+                    <li class="feature-item">Custom Solutions</li>
+                    <li class="feature-item">Dedicated Manager</li>
+                    <li class="feature-item">White-label</li>
+                </ul>
+
+                <button class="cta-btn">Contact Us</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-credit">
+            <i class="fas fa-code"></i>
+            Developed by <strong>3r9l</strong>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced interactions for the 3 boxes
+        document.querySelectorAll('.pricing-box').forEach((box, index) => {
+            box.addEventListener('mouseenter', () => {
+                box.style.transform = 'translateY(-25px) scale(1.03)';
+            });
+            
+            box.addEventListener('mouseleave', () => {
+                if (!box.classList.contains('featured')) {
+                    box.style.transform = 'translateY(0) scale(0.95)';
+                }
+            });
+        });
+
+        // CTA button effects
+        document.querySelectorAll('.cta-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.96)';
+                setTimeout(() => this.style.transform = '', 200);
+                
+                // Ripple effect
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: 100px; height: 100px;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.5);
+                    transform: scale(0);
+                    animation: ripple 0.7s ease-out;
+                    top: 50%; left: 50%;
+                    transform: translate(-50%, -50%) scale(0);
+                    pointer-events: none;
+                `;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 700);
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.pricing-box').forEach(box => observer.observe(box));
+
+        // Ripple animation
+        const style = document.createElement('style');
+        style.textContent = `@keyframes ripple {
+            to { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+        }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+                      </html>
